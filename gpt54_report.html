@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GPT-5.4 Report</title>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --color-navy: #1B2541;
+      --color-gray-text: #6B7280;
+      --color-gray-muted: #8C95A6;
+      --color-title-sub: #6B8299;
+      --color-blue-accent: #4A7BF7;
+      --color-coral-red: #E8453C;
+      --color-guardrail: #E8853C;
+      --color-card-bg: #F7F8FA;
+      --color-card-border: #E8ECF0;
+      --color-warning-bg: #FFF5F5;
+      --color-problem-tag-bg: #FFF0EE;
+      --color-callout-bg: #FFFBF7;
+      --color-callout-border: #E8853C;
+
+      --page-width: 210mm;
+      --page-height: 297mm;
+      --page-margin: 28px;
+      --content-padding: 22px;
+      --section-gap: 10px;
+      --card-radius: 12px;
+      --pill-radius: 999px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 16px;
+      background: #eceff4;
+      font-family: 'Lexend', sans-serif;
+      color: var(--color-navy);
+    }
+
+    .page {
+      position: relative;
+      width: var(--page-width);
+      height: var(--page-height);
+      margin: 0 auto 14px auto;
+      background: #fff;
+      overflow: hidden;
+      page-break-after: always;
+      break-after: page;
+    }
+
+    .page::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 4px;
+      height: 100%;
+      background: linear-gradient(180deg, #D6E4FF 0%, #EEF2FF 100%);
+      z-index: 0;
+    }
+
+    .content-frame {
+      position: absolute;
+      left: var(--page-margin);
+      right: var(--page-margin);
+      top: 54px;
+      bottom: 40px;
+      border: 2px solid var(--color-navy);
+      border-radius: 12px;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.9;
+    }
+
+    .page-content {
+      position: relative;
+      z-index: 1;
+      height: 100%;
+      padding: 16px 28px 62px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: var(--section-gap);
+    }
+
+    .footer {
+      position: absolute;
+      left: 28px;
+      right: 28px;
+      bottom: 14px;
+      border-top: 1px solid #D8DFEA;
+      padding-top: 8px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      line-height: 1.2;
+      color: var(--color-gray-muted);
+      z-index: 3;
+    }
+
+    .pill-section-label,
+    .pill-section-subheader {
+      display: inline-flex;
+      align-items: center;
+      border-radius: var(--pill-radius);
+      background: var(--color-navy);
+      color: #fff;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      white-space: nowrap;
+    }
+
+    .pill-section-label {
+      font-size: 10.5px;
+      padding: 8px 18px;
+    }
+
+    .pill-section-subheader {
+      font-size: 10px;
+      padding: 6px 14px;
+      align-self: flex-start;
+      width: fit-content;
+      border-radius: 999px;
+      letter-spacing: 1.5px;
+    }
+
+    .pill-problem-tag,
+    .pill-company-badge,
+    .pill-expertise {
+      display: inline-flex;
+      align-items: center;
+      border-radius: var(--pill-radius);
+      white-space: nowrap;
+    }
+
+    .pill-problem-tag {
+      background: #FFF0EE !important;
+      color: #E8453C !important;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 5px 12px;
+      border: 1px solid #F6DAD5;
+      text-shadow: none;
+    }
+
+    .pill-company-badge {
+      background: transparent;
+      border: 1.5px solid #D0D5DD;
+      color: var(--color-navy);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 24px;
+    }
+
+    .pill-expertise {
+      background: #F3F4F6;
+      border: 1px solid #E5E7EB;
+      color: var(--color-navy);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 14px;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2px;
+      padding: 0 2px;
+    }
+
+    .top-bar-left,
+    .top-bar-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .page-count-label,
+    .version-label {
+      font-size: 11px;
+      color: var(--color-gray-muted);
+      letter-spacing: 1px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .cover-content {
+      position: relative;
+      height: calc(100% - 34px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .corner-bracket {
+      position: absolute;
+      width: 40px;
+      height: 40px;
+      border-style: solid;
+      border-color: #C8D2E1;
+      border-width: 0;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .corner-bracket.tl { top: 68px; left: 44px; border-top-width: 1.5px; border-left-width: 1.5px; }
+    .corner-bracket.tr { top: 68px; right: 44px; border-top-width: 1.5px; border-right-width: 1.5px; }
+    .corner-bracket.bl { bottom: 108px; left: 44px; border-bottom-width: 1.5px; border-left-width: 1.5px; }
+    .corner-bracket.br { bottom: 108px; right: 44px; border-bottom-width: 1.5px; border-right-width: 1.5px; }
+
+    .cover-center {
+      margin-top: 320px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      max-width: 690px;
+    }
+
+    .cover-label {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-transform: uppercase;
+      letter-spacing: 3.5px;
+      color: var(--color-gray-muted);
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .cover-label::before,
+    .cover-label::after {
+      content: "";
+      width: 50px;
+      height: 1px;
+      background: #B0B8C4;
+    }
+
+    .cover-title-line-1 {
+      font-size: 64px;
+      font-weight: 900;
+      color: var(--color-title-sub);
+      line-height: 1.02;
+    }
+
+    .cover-title-line-2 {
+      font-size: 86px;
+      font-weight: 900;
+      color: var(--color-navy);
+      line-height: 1.02;
+      margin-top: 2px;
+    }
+
+    .cover-subtitle {
+      font-size: 15px;
+      color: var(--color-gray-text);
+      line-height: 1.55;
+      max-width: 640px;
+    }
+
+    .company-pills {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .page-title-block {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .title-line-1 {
+      font-size: 43px;
+      font-weight: 900;
+      color: var(--color-navy);
+      line-height: 1.03;
+      letter-spacing: -0.8px;
+    }
+
+    .title-line-2 {
+      font-size: 38px;
+      font-weight: 900;
+      color: var(--color-title-sub);
+      line-height: 1.06;
+      letter-spacing: -0.8px;
+    }
+
+    .title-line-2 .accent { color: var(--color-blue-accent); }
+
+    .header-section {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 2.6px;
+      text-transform: uppercase;
+      color: var(--color-navy);
+    }
+
+    .header-section.problem { color: #E8453C !important; }
+
+    .header-dark-box {
+      color: #fff;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .card-problem {
+      background: var(--color-card-bg);
+      border-left: 4px solid #F5A882;
+      border-radius: var(--card-radius);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .problem-body {
+      color: var(--color-navy);
+      font-size: 12.5px;
+      line-height: 1.5;
+    }
+
+    .problem-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .overview-ai-impact-card {
+      background: var(--color-card-bg);
+      border: 1px solid var(--color-card-border);
+      border-radius: var(--card-radius);
+      padding: 12px;
+    }
+
+    .overview-split {
+      display: grid;
+      grid-template-columns: 1.14fr 0.86fr;
+      gap: 10px;
+    }
+
+    .card-what-ai,
+    .card-data-grid,
+    .outer-steps,
+    .card-metrics-table,
+    .card-author-intro {
+      background: var(--color-card-bg);
+      border-radius: var(--card-radius);
+    }
+
+    .card-what-ai,
+    .card-data-grid,
+    .card-author-intro,
+    .outer-steps {
+      padding: 12px;
+    }
+
+    .box-scale-impact,
+    .box-decision-logic {
+      background: var(--color-navy);
+      color: #fff;
+      border-radius: var(--card-radius);
+      padding: 12px;
+    }
+
+    .bullet-list {
+      margin: 6px 0 0 0;
+      padding-left: 16px;
+      font-size: 11px;
+      line-height: 1.52;
+      color: var(--color-gray-text);
+    }
+
+    .bullet-list li { margin-bottom: 2px; }
+    .bullet-list strong { color: var(--color-navy); }
+
+    .impact-row { margin-bottom: 8px; }
+
+    .impact-value {
+      font-size: 21px;
+      font-weight: 900;
+      line-height: 1.02;
+      color: #fff;
+    }
+
+    .impact-desc {
+      font-size: 12px;
+      line-height: 1.3;
+      color: #DFE7F7;
+    }
+
+    .overview-header,
+    .tradeoffs-header {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 2.4px;
+      text-transform: uppercase;
+      color: var(--color-navy);
+      margin-bottom: 6px;
+    }
+
+    .grid-systems-overview,
+    .grid-company-capabilities,
+    .grid-steps {
+      display: grid;
+      gap: 8px;
+    }
+
+    .grid-systems-overview { grid-template-columns: repeat(5, 1fr); }
+    .grid-company-capabilities { grid-template-columns: repeat(4, 1fr); }
+    .grid-steps { grid-template-columns: repeat(4, 1fr); }
+
+    .card-system,
+    .card-company,
+    .card-step,
+    .card-tradeoff-primary,
+    .card-tradeoff-warning {
+      border-radius: 12px;
+      border: 1px solid var(--color-card-border);
+      background: #fff;
+      padding: 10px;
+    }
+
+    .card-company { border-color: #E8ECF0; }
+
+    .number-badge {
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      background: var(--color-navy);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .card-system-title,
+    .card-company-title,
+    .step-title,
+    .tradeoff-title {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--color-navy);
+      margin-bottom: 4px;
+      line-height: 1.35;
+    }
+
+    .card-system-desc,
+    .card-company-desc,
+    .step-desc,
+    .tradeoff-desc,
+    .warning-desc,
+    .background-text,
+    .decision-text {
+      font-size: 10px;
+      color: var(--color-gray-text);
+      line-height: 1.45;
+    }
+
+    .section-block {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      align-items: flex-start;
+    }
+
+    .outer-steps { padding: 10px; }
+
+    .data-decision-split {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .data-decision-split > .section-block {
+      display: contents;
+    }
+
+    .data-decision-split > .section-block > .pill-section-subheader {
+      flex: 0 0 100%;
+      width: max-content;
+      margin: 0;
+    }
+
+    .data-decision-split > .section-block > .card-data-grid {
+      flex: 6 1 0;
+      min-width: 0;
+      width: auto;
+      padding: 16px;
+    }
+
+    .data-decision-split > .box-decision-logic {
+      flex: 4 1 0;
+      min-width: 0;
+      align-self: stretch;
+      padding: 16px;
+      margin: 0;
+    }
+
+    .grid-data-required {
+      margin-top: 8px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px 16px;
+    }
+
+    .data-cell-title {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--color-navy);
+      margin-bottom: 4px;
+      line-height: 1.35;
+    }
+
+    .data-list {
+      margin: 0;
+      padding-left: 14px;
+      font-size: 10px;
+      color: var(--color-gray-text);
+      line-height: 1.45;
+    }
+
+    .box-decision-logic {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      height: auto;
+      max-height: none;
+    }
+
+    .decision-text {
+      color: #F2F6FF;
+      font-size: 11px;
+      line-height: 1.55;
+    }
+
+    .metrics-tradeoffs-split {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 8px;
+      align-items: stretch;
+    }
+
+    .card-metrics-table {
+      border: 1px solid var(--color-card-border);
+      overflow: hidden;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .metrics-top {
+      background: var(--color-navy);
+      color: #fff;
+      padding: 8px 12px;
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      border-top-left-radius: 12px;
+      border-top-right-radius: 12px;
+      line-height: 1.3;
+    }
+
+    .metrics-top strong {
+      display: block;
+      font-size: 13px;
+      letter-spacing: 0;
+      text-transform: none;
+      margin-top: 2px;
+      font-weight: 800;
+    }
+
+    .metrics-header,
+    .metrics-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      padding: 7px 12px;
+      border-bottom: 1px solid var(--color-card-border);
+      font-size: 10px;
+    }
+
+    .metrics-header {
+      font-weight: 800;
+      color: var(--color-navy);
+      background: #FBFCFE;
+    }
+
+    .metrics-row:last-child { border-bottom: 0; }
+    .metrics-type.core { color: var(--color-navy); font-weight: 800; }
+    .metrics-type.guardrail { color: var(--color-guardrail); font-weight: 800; }
+
+    .tradeoffs-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      height: 100%;
+    }
+
+    .card-tradeoff-primary {
+      border-left: 3px solid #CBD5E1;
+      padding: 9px 10px;
+    }
+
+    .warnings-row {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin-top: auto;
+    }
+
+    .card-tradeoff-warning {
+      background: var(--color-warning-bg);
+      border-color: #F4E3E1;
+      flex: 1 1 31%;
+      min-width: 0;
+      padding: 8px 9px;
+    }
+
+    .warning-title {
+      color: var(--color-coral-red);
+      font-size: 10px;
+      font-weight: 800;
+      font-style: italic;
+      margin-bottom: 3px;
+      line-height: 1.32;
+    }
+
+    .card-callout {
+      background: var(--color-callout-bg);
+      border-left: 4px solid var(--color-callout-border);
+      border-radius: 12px;
+      padding: 18px 24px;
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--color-navy);
+      line-height: 1.5;
+      min-height: 108px;
+      margin-top: 2px;
+      margin-bottom: 22px;
+    }
+
+    .card-author-intro {
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--color-navy);
+      padding: 14px 16px;
+    }
+
+    .card-author-profile {
+      background: #fff;
+      border: 1px solid var(--color-card-border);
+      border-radius: 12px;
+      padding: 14px;
+      display: grid;
+      grid-template-columns: 0.92fr 1.38fr;
+      gap: 12px;
+      position: relative;
+    }
+
+    .card-author-profile::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 8px;
+      bottom: 8px;
+      width: 14px;
+      border-top: 1.5px solid #CBD5E1;
+      border-left: 1.5px solid #CBD5E1;
+      border-bottom: 1.5px solid #CBD5E1;
+      border-top-left-radius: 10px;
+      border-bottom-left-radius: 10px;
+    }
+
+    .author-left {
+      border: 1px solid #E8ECF0;
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 6px;
+      position: relative;
+    }
+
+    .avatar {
+      width: 136px;
+      height: 136px;
+      border-radius: 50%;
+      background: url('./assets/profile.png') center/cover no-repeat;
+      border: 2px solid #D1E1FA;
+      margin-top: 4px;
+    }
+
+    .author-name {
+      font-size: 28px;
+      font-weight: 900;
+      color: var(--color-navy);
+      line-height: 1.08;
+      letter-spacing: -0.5px;
+    }
+
+    .author-title {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--color-gray-muted);
+    }
+
+    .author-link {
+      color: var(--color-blue-accent);
+      font-size: 11px;
+      line-height: 1.3;
+      word-break: break-all;
+    }
+
+    .author-right {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .overview .content-frame,
+    .system-detail .content-frame,
+    .author .content-frame { display: none; }
+    .author .title-line-2 .accent { color: #2F4F9E !important; }
+    .page-title-block > .pill-section-label { width: fit-content; }
+
+    .overview .title-line-1 { font-size: 32px; line-height: 1.08; }
+    .overview .title-line-1 { color: #1B2541; }
+    .overview .title-line-2 { font-size: 30px; line-height: 1.1; color: #6B8299; }
+    .overview .card-what-ai { background: transparent; padding: 8px 10px; }
+    .overview .box-scale-impact { padding: 10px 12px; }
+
+    .system-detail .title-line-1 { font-size: 30px; line-height: 1.08; }
+    .system-detail .title-line-2 { font-size: 28px; line-height: 1.1; }
+    .system-detail .card-callout { margin-bottom: 24px; }
+
+    .expertise-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    @page {
+      size: A4;
+      margin: 0;
+    }
+
+    @media print {
+      body {
+        margin: 0;
+        padding: 0;
+        background: #fff;
+      }
+
+      .page {
+        margin: 0;
+        width: 210mm;
+        height: 297mm;
+        page-break-after: always;
+        break-after: page;
+      }
+    }
+  </style>
+</head>
+<body>
+  <section class="page cover">
+    <div class="content-frame"></div>
+    <div class="page-content">
+      <div class="top-bar">
+        <div class="top-bar-left">
+          <span class="pill-section-label">AI News</span>
+          <span class="page-count-label">08 Pages</span>
+        </div>
+        <div class="top-bar-right">
+          <span class="version-label">GPT-5.4 Standalone</span>
+        </div>
+      </div>
+
+      <div class="cover-content">
+        <div class="cover-center">
+          <div class="cover-label">AI News</div>
+          <div class="cover-title-line-1">AI News</div>
+          <div class="cover-title-line-2">ChatGPT 5.4</div>
+          <div class="cover-subtitle">Reasoning, agentic workflows, computer use, tool orchestration, and professional knowledge work — unified in one frontier model.</div>
+          <div class="company-pills">
+            <span class="pill-company-badge">OpenAI</span>
+            <span class="pill-company-badge">ChatGPT</span>
+            <span class="pill-company-badge">Codex</span>
+            <span class="pill-company-badge">API</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <span class="corner-bracket tl"></span>
+    <span class="corner-bracket tr"></span>
+    <span class="corner-bracket bl"></span>
+    <span class="corner-bracket br"></span>
+
+    <div class="footer">
+      <span>• GPT-5.4 Deep Dive | Ashish Gayakwar</span>
+      <span>Page 01 of 08</span>
+    </div>
+  </section>
+
+  <section class="page overview">
+    <div class="content-frame"></div>
+    <div class="page-content">
+      <div class="page-title-block">
+        <span class="pill-section-label">Executive Overview</span>
+        <div>
+          <div class="title-line-1">The Unified Intelligence Engine</div>
+          <div class="title-line-2">Behind GPT-5.4</div>
+        </div>
+      </div>
+
+      <div class="card-problem">
+        <div class="header-section problem">The Problem</div>
+        <div class="problem-body">Modern AI capabilities were historically split across separate systems for reasoning, coding, tool use, and professional output. GPT-5.4 unifies these workflows into one frontier model to reduce context switching, token waste, and inconsistent quality.</div>
+        <div class="problem-tags">
+          <span class="pill-problem-tag">Model fragmentation</span>
+          <span class="pill-problem-tag">Workflow inefficiency</span>
+          <span class="pill-problem-tag">Hallucination risk</span>
+          <span class="pill-problem-tag">Agentic limitations</span>
+          <span class="pill-problem-tag">Token waste</span>
+        </div>
+      </div>
+
+      <div class="overview-ai-impact-card">
+        <div class="overview-split">
+          <div class="card-what-ai">
+            <div class="header-section">What AI Determines</div>
+            <ul class="bullet-list">
+              <li><strong>Thinking &amp; Reasoning:</strong> Decompose complex tasks with visible plans users can steer.</li>
+              <li><strong>Agentic Coding:</strong> Generate, debug, and ship production code across full repositories.</li>
+              <li><strong>Computer Use:</strong> Navigate desktops, browsers, and apps through screenshots and actions.</li>
+              <li><strong>Tool Orchestration:</strong> Discover and invoke relevant tools dynamically via Tool Search.</li>
+              <li><strong>Knowledge Work:</strong> Produce spreadsheets, presentations, and docs at professional quality.</li>
+            </ul>
+          </div>
+          <div class="box-scale-impact">
+            <div class="header-dark-box">Scale &amp; Impact</div>
+            <div class="impact-row"><div class="impact-value">1M Tokens</div><div class="impact-desc">Context window in API and Codex</div></div>
+            <div class="impact-row"><div class="impact-value">75%</div><div class="impact-desc">OSWorld-Verified, above human baseline (72.4%)</div></div>
+            <div class="impact-row"><div class="impact-value">83%</div><div class="impact-desc">GDPval across 44 occupations</div></div>
+            <div class="impact-row"><div class="impact-value">33% Fewer</div><div class="impact-desc">False claims vs GPT-5.2</div></div>
+            <div class="impact-row" style="margin-bottom:0;"><div class="impact-value">47% Less</div><div class="impact-desc">Token usage on equivalent tasks</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="overview-header" style="font-size: 14px; font-weight: 900;">5 AI Systems - End to End</div>
+        <div class="grid-systems-overview">
+          <div class="card-system"><span class="number-badge">1</span><div class="card-system-title">Thinking Engine</div><div class="card-system-desc">Visible planning, steerable reasoning, and long-context coherence.</div></div>
+          <div class="card-system"><span class="number-badge">2</span><div class="card-system-title">Agentic Coding</div><div class="card-system-desc">Repository-scale generation, debugging, execution, and verification.</div></div>
+          <div class="card-system"><span class="number-badge">3</span><div class="card-system-title">Computer Use</div><div class="card-system-desc">Native desktop and browser automation through visual interaction.</div></div>
+          <div class="card-system"><span class="number-badge">4</span><div class="card-system-title">Tool Orchestration</div><div class="card-system-desc">Dynamic tool discovery and multi-connector workflow execution.</div></div>
+          <div class="card-system"><span class="number-badge">5</span><div class="card-system-title">Knowledge Work</div><div class="card-system-desc">Professional spreadsheets, presentations, and enterprise documents.</div></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="grid-company-capabilities">
+          <div class="card-company"><div class="card-company-title">ChatGPT</div><div class="card-company-desc">Visible plans, deep research, and professional artifacts with mid-response steering.</div></div>
+          <div class="card-company"><div class="card-company-title">Codex</div><div class="card-company-desc">Hosted shell plus native computer use for long-horizon developer workflows.</div></div>
+          <div class="card-company"><div class="card-company-title">API</div><div class="card-company-desc">1M context, Tool Search, MCP support, structured outputs, and priority processing.</div></div>
+          <div class="card-company"><div class="card-company-title">Excel &amp; Sheets</div><div class="card-company-desc">Spreadsheet add-in for formulas, scenario analysis, and workbook reasoning.</div></div>
+        </div>
+      </div>
+
+      <div class="card-callout"><strong>Performance Snapshot:</strong> GPT-5.4 reaches 87.3% on OpenAI's internal investment-banking spreadsheet benchmark (vs 43.7% GPT-5), while human raters preferred its presentations 68% over GPT-5.2 for stronger aesthetics and visual variety.</div>
+    </div>
+
+    <div class="footer">
+      <span>• GPT-5.4 Deep Dive | Ashish Gayakwar</span>
+      <span>Page 02 of 08</span>
+    </div>
+  </section>
+
+  <section class="page system-detail">
+    <div class="content-frame"></div>
+    <div class="page-content">
+      <div class="page-title-block">
+        <span class="pill-section-label">System 01 &mdash; Thinking &amp; Reasoning</span>
+        <div>
+          <div class="title-line-1">Thinking &amp; Reasoning Engine</div>
+          <div class="title-line-2">Visible Planning with Mid-Response Steering</div>
+        </div>
+      </div>
+
+      <div class="card-problem">
+        <div class="header-section problem">The Problem</div>
+        <div class="problem-body">Complex professional queries require multi-step reasoning, but users historically lacked visibility into model approach. This caused misalignment, wasted turns, and restarts when the model drifted.</div>
+        <div class="problem-tags"><span class="pill-problem-tag">Misaligned outputs</span><span class="pill-problem-tag">Wasted iterations</span><span class="pill-problem-tag">Opaque reasoning</span><span class="pill-problem-tag">Context loss</span></div>
+      </div>
+
+      <div class="section-block">
+        <span class="pill-section-subheader">How It Works - End to End</span>
+        <div class="outer-steps">
+          <div class="grid-steps">
+            <div class="card-step"><span class="number-badge">1</span><div class="step-title">Plan Generation</div><div class="step-desc">Model outlines an upfront visible approach before executing.</div></div>
+            <div class="card-step"><span class="number-badge">2</span><div class="step-title">Mid-Response Steering</div><div class="step-desc">Users adjust constraints while output generation is underway.</div></div>
+            <div class="card-step"><span class="number-badge">3</span><div class="step-title">Extended Reasoning</div><div class="step-desc">Model thinks longer on hard tasks without losing earlier context.</div></div>
+            <div class="card-step"><span class="number-badge">4</span><div class="step-title">Coherent Delivery</div><div class="step-desc">Final output stays aligned across long and complex workflows.</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="data-decision-split">
+        <div class="section-block">
+          <span class="pill-section-subheader">Data Required</span>
+          <div class="card-data-grid">
+            <div class="grid-data-required">
+              <div><div class="data-cell-title">📝 Query Context</div><ul class="data-list"><li>Prompt complexity</li><li>Conversation history</li><li>Task classification</li></ul></div>
+              <div><div class="data-cell-title">🧠 Reasoning State</div><ul class="data-list"><li>Intermediate conclusions</li><li>Confidence signals</li><li>Step continuity</li></ul></div>
+              <div><div class="data-cell-title">🔄 User Feedback</div><ul class="data-list"><li>Mid-response edits</li><li>Constraint updates</li><li>Preference signals</li></ul></div>
+              <div><div class="data-cell-title">📊 Performance Signals</div><ul class="data-list"><li>Token efficiency</li><li>Coherence score</li><li>Factual accuracy</li></ul></div>
+            </div>
+          </div>
+        </div>
+        <div class="box-decision-logic">
+          <div class="header-dark-box">Decision Logic</div>
+          <div class="decision-text">The system generates a <strong>visible reasoning plan</strong> first, enabling real-time correction. Extended reasoning balances depth with coherence so outputs align on the first pass.</div>
+        </div>
+      </div>
+
+      <div class="metrics-tradeoffs-split">
+        <div class="card-metrics-table">
+          <div class="metrics-top">📌 North Star:<strong>First-Pass Output Accuracy</strong></div>
+          <div class="metrics-header"><span>Metric</span><span>Type</span></div>
+          <div class="metrics-row"><span>Output alignment rate</span><span class="metrics-type core">Core</span></div>
+          <div class="metrics-row"><span>Turns-to-completion</span><span class="metrics-type core">Core</span></div>
+          <div class="metrics-row"><span>Reasoning coherence score</span><span class="metrics-type core">Core</span></div>
+          <div class="metrics-row"><span>Response latency</span><span class="metrics-type guardrail">Guardrail</span></div>
+          <div class="metrics-row"><span>Token efficiency</span><span class="metrics-type guardrail">Guardrail</span></div>
+        </div>
+        <div class="tradeoffs-wrap">
+          <div class="tradeoffs-header">⚖ Key Tradeoffs</div>
+          <div class="card-tradeoff-primary"><div class="tradeoff-title">Depth vs Speed</div><div class="tradeoff-desc">Extended reasoning improves quality but increases latency.</div></div>
+          <div class="card-tradeoff-primary"><div class="tradeoff-title">Transparency vs Simplicity</div><div class="tradeoff-desc">Visible plans increase control but can feel heavy for quick tasks.</div></div>
+          <div class="warnings-row">
+            <div class="card-tradeoff-warning"><div class="warning-title">Over-Steering</div><div class="warning-desc">Excessive live edits may degrade coherence.</div></div>
+            <div class="card-tradeoff-warning"><div class="warning-title">Context Saturation</div><div class="warning-desc">Very long chains can lose early detail.</div></div>
+            <div class="card-tradeoff-warning"><div class="warning-title">Plan Drift</div><div class="warning-desc">Initial plan may bias wrong direction.</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-callout"><strong>ChatGPT Thinking:</strong> GPT-5.4 now outlines approach upfront and supports mid-response steering, reducing back-and-forth while improving alignment.</div>
+    </div>
+    <div class="footer"><span>• GPT-5.4 Deep Dive | Ashish Gayakwar</span><span>Page 03 of 08</span></div>
+  </section>
+
+  <section class="page system-detail">
+    <div class="content-frame"></div>
+    <div class="page-content">
+      <div class="page-title-block">
+        <span class="pill-section-label">System 02 &mdash; Agentic Coding</span>
+        <div>
+          <div class="title-line-1">Agentic Coding System</div>
+          <div class="title-line-2">Repository-Scale Generation &amp; Debugging</div>
+        </div>
+      </div>
+      <div class="card-problem"><div class="header-section problem">The Problem</div><div class="problem-body">Earlier coding models handled isolated snippets but struggled with full-stack generation, multi-file coherence, and repo-scale debugging. Teams needed multiple tools and heavy iteration to ship production software.</div><div class="problem-tags"><span class="pill-problem-tag">Repository-scale gaps</span><span class="pill-problem-tag">Front-end quality</span><span class="pill-problem-tag">Multi-file coherence</span><span class="pill-problem-tag">Iteration overhead</span></div></div>
+      <div class="section-block"><span class="pill-section-subheader">How It Works - End to End</span><div class="outer-steps"><div class="grid-steps"><div class="card-step"><span class="number-badge">1</span><div class="step-title">Codebase Understanding</div><div class="step-desc">Analyze structure, dependencies, and patterns up to 1M tokens.</div></div><div class="card-step"><span class="number-badge">2</span><div class="step-title">Plan &amp; Generate</div><div class="step-desc">Produce coherent multi-file code changes with architectural context.</div></div><div class="card-step"><span class="number-badge">3</span><div class="step-title">Test &amp; Debug</div><div class="step-desc">Trace root causes and generate targeted fixes across dependencies.</div></div><div class="card-step"><span class="number-badge">4</span><div class="step-title">Ship &amp; Verify</div><div class="step-desc">Execute in hosted shells and iterate until verified completion.</div></div></div></div></div>
+      <div class="data-decision-split"><div class="section-block"><span class="pill-section-subheader">Data Required</span><div class="card-data-grid"><div class="grid-data-required"><div><div class="data-cell-title">💻 Repository State</div><ul class="data-list"><li>File graph</li><li>Dependency map</li><li>Test suites</li></ul></div><div><div class="data-cell-title">🎯 Task Specification</div><ul class="data-list"><li>Requirements</li><li>Bug reports</li><li>Acceptance criteria</li></ul></div><div><div class="data-cell-title">🔧 Execution Environment</div><ul class="data-list"><li>Runtime config</li><li>Shell outputs</li><li>Error logs</li></ul></div><div><div class="data-cell-title">📈 Quality Signals</div><ul class="data-list"><li>Test pass rate</li><li>Lint status</li><li>Benchmark impact</li></ul></div></div></div></div><div class="box-decision-logic"><div class="header-dark-box">Decision Logic</div><div class="decision-text">The system acts as a <strong>full-stack coding agent</strong>: plan, edit, execute, and verify in a single session with repository-scale awareness.</div></div></div>
+      <div class="metrics-tradeoffs-split"><div class="card-metrics-table"><div class="metrics-top">📌 North Star:<strong>Task Completion Rate (SWE-Bench Pro)</strong></div><div class="metrics-header"><span>Metric</span><span>Type</span></div><div class="metrics-row"><span>SWE-Bench Pro score</span><span class="metrics-type core">Core</span></div><div class="metrics-row"><span>Terminal-Bench 2.0 accuracy</span><span class="metrics-type core">Core</span></div><div class="metrics-row"><span>First-attempt pass rate</span><span class="metrics-type core">Core</span></div><div class="metrics-row"><span>Code quality score</span><span class="metrics-type guardrail">Guardrail</span></div><div class="metrics-row"><span>Execution safety</span><span class="metrics-type guardrail">Guardrail</span></div></div><div class="tradeoffs-wrap"><div class="tradeoffs-header">⚖ Key Tradeoffs</div><div class="card-tradeoff-primary"><div class="tradeoff-title">Autonomy vs Control</div><div class="tradeoff-desc">Autonomous execution is faster but reduces direct developer oversight.</div></div><div class="card-tradeoff-primary"><div class="tradeoff-title">Context Window vs Cost</div><div class="tradeoff-desc">1M-token context boosts quality while increasing compute usage.</div></div><div class="warnings-row"><div class="card-tradeoff-warning"><div class="warning-title">Hallucinated Dependencies</div><div class="warning-desc">Generated imports may target non-existent packages.</div></div><div class="card-tradeoff-warning"><div class="warning-title">Architecture Drift</div><div class="warning-desc">Large edits can diverge from established repository patterns.</div></div><div class="card-tradeoff-warning"><div class="warning-title">Over-Automation</div><div class="warning-desc">Critical changes still need explicit human governance.</div></div></div></div></div>
+      <div class="card-callout"><strong>Terminal-Bench 2.0:</strong> GPT-5.4 scores 75.1%, close to GPT-5.3-Codex (77.3%), while integrating reasoning, tool use, and computer control.</div>
+    </div>
+    <div class="footer"><span>• GPT-5.4 Deep Dive | Ashish Gayakwar</span><span>Page 04 of 08</span></div>
+  </section>
+
+  <section class="page system-detail">
+    <div class="content-frame"></div>
+    <div class="page-content">
+      <div class="page-title-block">
+        <span class="pill-section-label">System 03 &mdash; Computer Use</span>
+        <div>
+          <div class="title-line-1">Computer Use System</div>
+          <div class="title-line-2">Native Desktop &amp; Browser Automation</div>
+        </div>
+      </div>
+      <div class="card-problem"><div class="header-section problem">The Problem</div><div class="problem-body">Text-only agents could not directly operate software interfaces. Multi-app tasks involving files, forms, and navigation required brittle scripts or manual intervention.</div><div class="problem-tags"><span class="pill-problem-tag">Application silos</span><span class="pill-problem-tag">Manual workflows</span><span class="pill-problem-tag">Automation gaps</span><span class="pill-problem-tag">Multi-step fragility</span></div></div>
+      <div class="section-block"><span class="pill-section-subheader">How It Works - End to End</span><div class="outer-steps"><div class="grid-steps"><div class="card-step"><span class="number-badge">1</span><div class="step-title">Screen Perception</div><div class="step-desc">Interpret high-resolution screenshots with full visual context.</div></div><div class="card-step"><span class="number-badge">2</span><div class="step-title">Action Planning</div><div class="step-desc">Plan click, keyboard, and navigation sequence for goal completion.</div></div><div class="card-step"><span class="number-badge">3</span><div class="step-title">Execute &amp; Verify</div><div class="step-desc">Perform actions while validating expected intermediate outcomes.</div></div><div class="card-step"><span class="number-badge">4</span><div class="step-title">Error Recovery</div><div class="step-desc">Detect unexpected states and retry with corrected strategy.</div></div></div></div></div>
+      <div class="data-decision-split"><div class="section-block"><span class="pill-section-subheader">Data Required</span><div class="card-data-grid"><div class="grid-data-required"><div><div class="data-cell-title">🖥️ Screen State</div><ul class="data-list"><li>Screenshot detail</li><li>Element positions</li><li>Text content</li></ul></div><div><div class="data-cell-title">🎯 Task Definition</div><ul class="data-list"><li>User goal</li><li>Success criteria</li><li>Target applications</li></ul></div><div><div class="data-cell-title">🖱️ Action History</div><ul class="data-list"><li>Clicks and keys</li><li>Navigation path</li><li>Step outcomes</li></ul></div><div><div class="data-cell-title">⚠️ Error Signals</div><ul class="data-list"><li>UI mismatches</li><li>Timeout events</li><li>Validation failures</li></ul></div></div></div></div><div class="box-decision-logic"><div class="header-dark-box">Decision Logic</div><div class="decision-text">The model uses <strong>native computer-use controls</strong> through screenshot perception and input commands, with continuous state checks and self-correction.</div></div></div>
+      <div class="metrics-tradeoffs-split"><div class="card-metrics-table"><div class="metrics-top">📌 North Star:<strong>OSWorld-Verified Success Rate</strong></div><div class="metrics-header"><span>Metric</span><span>Type</span></div><div class="metrics-row"><span>OSWorld-Verified score (75.0%)</span><span class="metrics-type core">Core</span></div><div class="metrics-row"><span>WebArena-Verified score (67.3%)</span><span class="metrics-type core">Core</span></div><div class="metrics-row"><span>Multi-step completion rate</span><span class="metrics-type core">Core</span></div><div class="metrics-row"><span>Action accuracy per step</span><span class="metrics-type guardrail">Guardrail</span></div><div class="metrics-row"><span>Recovery success rate</span><span class="metrics-type guardrail">Guardrail</span></div></div><div class="tradeoffs-wrap"><div class="tradeoffs-header">⚖ Key Tradeoffs</div><div class="card-tradeoff-primary"><div class="tradeoff-title">Speed vs Accuracy</div><div class="tradeoff-desc">Higher action speed can miss transitional UI states.</div></div><div class="card-tradeoff-primary"><div class="tradeoff-title">Autonomy vs Safety</div><div class="tradeoff-desc">Full control unlocks automation but requires strict permissions.</div></div><div class="warnings-row"><div class="card-tradeoff-warning"><div class="warning-title">UI Misinterpretation</div><div class="warning-desc">Dynamic interfaces can be read incorrectly.</div></div><div class="card-tradeoff-warning"><div class="warning-title">Irreversible Actions</div><div class="warning-desc">Destructive actions need explicit confirmation safeguards.</div></div><div class="card-tradeoff-warning"><div class="warning-title">Environment Drift</div><div class="warning-desc">App updates can invalidate learned action paths.</div></div></div></div></div>
+      <div class="card-callout"><strong>Benchmark Lead:</strong> GPT-5.4 reaches 75.0% on OSWorld-Verified, surpassing human baseline (72.4%) and Claude Sonnet 4.6 (72.5%).</div>
+    </div>
+    <div class="footer"><span>• GPT-5.4 Deep Dive | Ashish Gayakwar</span><span>Page 05 of 08</span></div>
+  </section>
+
+  <section class="page system-detail">
+    <div class="content-frame"></div>
+    <div class="page-content">
+      <div class="page-title-block">
+        <span class="pill-section-label">System 04 &mdash; Tool Orchestration</span>
+        <div>
+          <div class="title-line-1">Tool Orchestration System</div>
+          <div class="title-line-2">Dynamic Tool Search &amp; Connector Workflows</div>
+        </div>
+      </div>
+      <div class="card-problem"><div class="header-section problem">The Problem</div><div class="problem-body">Enterprise agents need many connectors. Loading every tool definition into context inflates token usage, increases latency, and reduces practical production scale.</div><div class="problem-tags"><span class="pill-problem-tag">Token bloat</span><span class="pill-problem-tag">Tool overload</span><span class="pill-problem-tag">Connector fragility</span><span class="pill-problem-tag">Discovery latency</span></div></div>
+      <div class="section-block"><span class="pill-section-subheader">How It Works - End to End</span><div class="outer-steps"><div class="grid-steps"><div class="card-step"><span class="number-badge">1</span><div class="step-title">Intent Classification</div><div class="step-desc">Determine needed tools and data sources from request intent.</div></div><div class="card-step"><span class="number-badge">2</span><div class="step-title">Tool Search</div><div class="step-desc">Discover relevant tool definitions dynamically at inference time.</div></div><div class="card-step"><span class="number-badge">3</span><div class="step-title">Orchestrated Execution</div><div class="step-desc">Chain MCP, APIs, search, files, code, and computer-use actions.</div></div><div class="card-step"><span class="number-badge">4</span><div class="step-title">Result Synthesis</div><div class="step-desc">Combine tool outputs into coherent deliverables with attribution.</div></div></div></div></div>
+      <div class="data-decision-split"><div class="section-block"><span class="pill-section-subheader">Data Required</span><div class="card-data-grid"><div class="grid-data-required"><div><div class="data-cell-title">🔌 Tool Registry</div><ul class="data-list"><li>MCP servers</li><li>API definitions</li><li>Capabilities</li></ul></div><div><div class="data-cell-title">🎯 Task Requirements</div><ul class="data-list"><li>Intent type</li><li>Data requirements</li><li>Output format</li></ul></div><div><div class="data-cell-title">📋 Execution State</div><ul class="data-list"><li>Tool results</li><li>Retry status</li><li>Intermediate outputs</li></ul></div><div><div class="data-cell-title">💰 Efficiency Signals</div><ul class="data-list"><li>Token usage</li><li>Latency per step</li><li>Connector success rates</li></ul></div></div></div></div><div class="box-decision-logic"><div class="header-dark-box">Decision Logic</div><div class="decision-text">The engine uses <strong>Tool Search</strong> to load only relevant tool definitions. In benchmark testing, this delivered 47% lower token usage with no accuracy loss.</div></div></div>
+      <div class="metrics-tradeoffs-split"><div class="card-metrics-table"><div class="metrics-top">📌 North Star:<strong>Toolathlon Benchmark Score</strong></div><div class="metrics-header"><span>Metric</span><span>Type</span></div><div class="metrics-row"><span>Tool discovery accuracy</span><span class="metrics-type core">Core</span></div><div class="metrics-row"><span>Token reduction vs static loading</span><span class="metrics-type core">Core</span></div><div class="metrics-row"><span>Multi-tool workflow completion</span><span class="metrics-type core">Core</span></div><div class="metrics-row"><span>Latency per task</span><span class="metrics-type guardrail">Guardrail</span></div><div class="metrics-row"><span>False tool invocations</span><span class="metrics-type guardrail">Guardrail</span></div></div><div class="tradeoffs-wrap"><div class="tradeoffs-header">⚖ Key Tradeoffs</div><div class="card-tradeoff-primary"><div class="tradeoff-title">Dynamic vs Static Loading</div><div class="tradeoff-desc">Dynamic lookup saves tokens but adds a discovery step for simple tasks.</div></div><div class="card-tradeoff-primary"><div class="tradeoff-title">Breadth vs Depth</div><div class="tradeoff-desc">More connectors improve capability breadth but raise reliability complexity.</div></div><div class="warnings-row"><div class="card-tradeoff-warning"><div class="warning-title">Wrong Tool Selection</div><div class="warning-desc">Ambiguous requests may route to incorrect connectors.</div></div><div class="card-tradeoff-warning"><div class="warning-title">Cascading Failures</div><div class="warning-desc">Upstream connector errors can break downstream steps.</div></div><div class="card-tradeoff-warning"><div class="warning-title">State Desync</div><div class="warning-desc">Parallel tool outputs can conflict without reconciliation.</div></div></div></div></div>
+      <div class="card-callout"><strong>Enterprise Scale:</strong> GPT-5.4 Tool Search enables production workflows across FactSet, Moody's, MSCI, S&amp;P Global, and broad connector ecosystems.</div>
+    </div>
+    <div class="footer"><span>• GPT-5.4 Deep Dive | Ashish Gayakwar</span><span>Page 06 of 08</span></div>
+  </section>
+
+  <section class="page system-detail">
+    <div class="content-frame"></div>
+    <div class="page-content">
+      <div class="page-title-block">
+        <span class="pill-section-label">System 05 &mdash; Knowledge Work</span>
+        <div>
+          <div class="title-line-1">Professional Knowledge Work Engine</div>
+          <div class="title-line-2">Enterprise Docs, Sheets &amp; Presentations</div>
+        </div>
+      </div>
+      <div class="card-problem"><div class="header-section problem">The Problem</div><div class="problem-body">AI outputs often required manual cleanup: generic content, weak formulas, inconsistent visuals, and missed domain conventions. This limited direct use in professional workflows.</div><div class="problem-tags"><span class="pill-problem-tag">Generic outputs</span><span class="pill-problem-tag">Formula errors</span><span class="pill-problem-tag">Poor aesthetics</span><span class="pill-problem-tag">Domain ignorance</span><span class="pill-problem-tag">Cleanup overhead</span></div></div>
+      <div class="section-block"><span class="pill-section-subheader">How It Works - End to End</span><div class="outer-steps"><div class="grid-steps"><div class="card-step"><span class="number-badge">1</span><div class="step-title">Domain Understanding</div><div class="step-desc">Interpret standards for finance, slides, and enterprise documentation.</div></div><div class="card-step"><span class="number-badge">2</span><div class="step-title">Structured Generation</div><div class="step-desc">Produce formulas, references, citations, and visual hierarchy.</div></div><div class="card-step"><span class="number-badge">3</span><div class="step-title">Quality Verification</div><div class="step-desc">Self-check formula correctness, factuality, and design consistency.</div></div><div class="card-step"><span class="number-badge">4</span><div class="step-title">Iterative Refinement</div><div class="step-desc">Apply feedback in-session without restarting the workflow.</div></div></div></div></div>
+      <div class="data-decision-split"><div class="section-block"><span class="pill-section-subheader">Data Required</span><div class="card-data-grid"><div class="grid-data-required"><div><div class="data-cell-title">📊 Task Specification</div><ul class="data-list"><li>Document type</li><li>Industry context</li><li>Quality standards</li></ul></div><div><div class="data-cell-title">📁 Source Materials</div><ul class="data-list"><li>Input data</li><li>Reference docs</li><li>Research reports</li></ul></div><div><div class="data-cell-title">🎨 Style Signals</div><ul class="data-list"><li>Brand guidance</li><li>Formatting preferences</li><li>Visual conventions</li></ul></div><div><div class="data-cell-title">✅ Quality Benchmarks</div><ul class="data-list"><li>Formula accuracy</li><li>Citation quality</li><li>Domain correctness</li></ul></div></div></div></div><div class="box-decision-logic"><div class="header-dark-box">Decision Logic</div><div class="decision-text">The engine delivers <strong>professional-grade outputs</strong> across spreadsheets, presentations, and documents, aligned to domain conventions and quality benchmarks.</div></div></div>
+      <div class="metrics-tradeoffs-split"><div class="card-metrics-table"><div class="metrics-top">📌 North Star:<strong>Professional Output Acceptance Rate</strong></div><div class="metrics-header"><span>Metric</span><span>Type</span></div><div class="metrics-row"><span>Spreadsheet benchmark (87.3%)</span><span class="metrics-type core">Core</span></div><div class="metrics-row"><span>Presentation preference (68%)</span><span class="metrics-type core">Core</span></div><div class="metrics-row"><span>Hallucination reduction (33%)</span><span class="metrics-type core">Core</span></div><div class="metrics-row"><span>Error reduction (18%)</span><span class="metrics-type guardrail">Guardrail</span></div><div class="metrics-row"><span>Manual cleanup required</span><span class="metrics-type guardrail">Guardrail</span></div></div><div class="tradeoffs-wrap"><div class="tradeoffs-header">⚖ Key Tradeoffs</div><div class="card-tradeoff-primary"><div class="tradeoff-title">Quality vs Speed</div><div class="tradeoff-desc">xhigh-quality reasoning produces stronger outputs but takes longer.</div></div><div class="card-tradeoff-primary"><div class="tradeoff-title">Generality vs Specialization</div><div class="tradeoff-desc">One model for all artifacts trades niche depth for broad capability.</div></div><div class="warnings-row"><div class="card-tradeoff-warning"><div class="warning-title">Formula Complexity Limits</div><div class="warning-desc">Deep nested formulas may still need manual refinement.</div></div><div class="card-tradeoff-warning"><div class="warning-title">Format Drift</div><div class="warning-desc">Some outputs can deviate from preferred visual layout.</div></div><div class="card-tradeoff-warning"><div class="warning-title">Citation Gaps</div><div class="warning-desc">A few drafts may need stronger source coverage.</div></div></div></div></div>
+      <div class="card-callout"><strong>ChatGPT for Excel:</strong> GPT-5.4 can build live spreadsheet models, trace cross-sheet formula dependencies, and explain output changes as assumptions move.</div>
+    </div>
+    <div class="footer"><span>• GPT-5.4 Deep Dive | Ashish Gayakwar</span><span>Page 07 of 08</span></div>
+  </section>
+
+  <section class="page author">
+    <div class="content-frame"></div>
+    <div class="page-content" style="gap: 14px;">
+      <div class="page-title-block">
+        <span class="pill-section-label">About the Author</span>
+        <div>
+          <div class="title-line-1">Written &amp; Designed by</div>
+          <div class="title-line-2"><span class="accent">Ashish Gayakwar</span></div>
+        </div>
+      </div>
+
+      <div style="height: 56px;"></div>
+
+      <div class="card-author-intro">AI Product Leader working at the intersection of <strong>artificial intelligence</strong> and <strong>real-world product execution</strong> — building and scaling AI-powered products from zero to measurable impact.</div>
+
+      <div class="card-author-profile">
+        <div class="author-left">
+          <div class="avatar"></div>
+          <div class="author-name">Ashish Gayakwar</div>
+          <div class="author-title">AI Product Leader</div>
+          <div class="author-link">in linkedin.com/in/ashishgayakwar</div>
+        </div>
+        <div class="author-right">
+          <div style="background:#fff; border:1px solid #E8ECF0; border-radius:12px; padding:12px;">
+            <div class="header-section">Core Expertise</div>
+            <div class="expertise-pills">
+              <span class="pill-expertise">AI/ML Product Strategy</span>
+              <span class="pill-expertise">LLM Systems</span>
+              <span class="pill-expertise">Human-in-the-Loop Design</span>
+              <span class="pill-expertise">Retrieval-Augmented Generation</span>
+              <span class="pill-expertise">Cross-Functional Leadership</span>
+              <span class="pill-expertise">0→1 Product Builds</span>
+              <span class="pill-expertise">Trust &amp; Safety AI</span>
+              <span class="pill-expertise">Evaluation Frameworks</span>
+            </div>
+          </div>
+          <div style="background:#fff; border:1px solid #E8ECF0; border-radius:12px; padding:12px;">
+            <div class="header-section">Background</div>
+            <div class="background-text">I build and scale AI-powered products end-to-end — from identifying high-leverage opportunities through production deployment and measurable business outcomes. I translate complex AI and LLM concepts into clear, actionable product strategies that engineering and business teams can rally around.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span>• GPT-5.4 Deep Dive | Ashish Gayakwar</span>
+      <span>Page 08 of 08</span>
+    </div>
+  </section>
+</body>
+</html>

@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Payments Platforms Report</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --color-navy: #1B2541;
+      --color-gray-text: #6B7280;
+      --color-gray-muted: #8C95A6;
+      --color-blue-accent: #4A7BF7;
+      --color-coral-red: #E8453C;
+      --color-guardrail: #E8853C;
+      --color-card-bg: #F7F8FA;
+      --color-card-border: #E8ECF0;
+      --color-warning-bg: #FFF5F5;
+      --color-problem-tag-bg: #FFF0EE;
+      --color-callout-bg: #FFFBF7;
+      --color-callout-border: #E8853C;
+      --color-white: #FFFFFF;
+      --color-page-accent-start: #D6E4FF;
+      --color-page-accent-end: #EEF2FF;
+
+      --page-width: 210mm;
+      --page-height: 297mm;
+      --page-margin: 54px;
+      --section-gap: 30px;
+      --card-gap: 14px;
+      --card-padding: 22px;
+      --card-radius: 12px;
+      --pill-radius: 999px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 20px;
+      background: #f0f2f5;
+      font-family: 'Inter', 'DM Sans', sans-serif;
+      color: var(--color-navy);
+    }
+
+    .page {
+      position: relative;
+      width: var(--page-width);
+      height: var(--page-height);
+      margin: 0 auto 16px auto;
+      background: var(--color-white);
+      overflow: hidden;
+      page-break-after: always;
+      break-after: page;
+    }
+
+    .page::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 4px;
+      height: 100%;
+      background: linear-gradient(180deg, var(--color-page-accent-start) 0%, var(--color-page-accent-end) 100%);
+    }
+
+    .page-content {
+      height: 100%;
+      padding: var(--page-margin) var(--page-margin) 58px var(--page-margin);
+      display: flex;
+      flex-direction: column;
+      gap: var(--section-gap);
+    }
+
+    .footer {
+      position: absolute;
+      left: var(--page-margin);
+      right: var(--page-margin);
+      bottom: 20px;
+      border-top: 1px solid var(--color-card-border);
+      padding-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--color-gray-muted);
+    }
+
+    .pill-section-label,
+    .pill-section-subheader {
+      display: inline-flex;
+      align-items: center;
+      border-radius: var(--pill-radius);
+      background: var(--color-navy);
+      color: var(--color-white);
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .pill-section-label {
+      font-size: 11px;
+      padding: 8px 18px;
+    }
+
+    .pill-section-subheader {
+      font-size: 10px;
+      padding: 6px 14px;
+    }
+
+    .pill-problem-tag {
+      display: inline-flex;
+      align-items: center;
+      border-radius: var(--pill-radius);
+      background: var(--color-problem-tag-bg);
+      color: var(--color-coral-red);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 14px;
+    }
+
+    .pill-company-badge {
+      display: inline-flex;
+      align-items: center;
+      border-radius: var(--pill-radius);
+      border: 1.5px solid #D0D5DD;
+      color: var(--color-navy);
+      font-size: 14px;
+      font-weight: 500;
+      padding: 8px 20px;
+      background: transparent;
+    }
+
+    .pill-expertise {
+      display: inline-flex;
+      align-items: center;
+      border-radius: var(--pill-radius);
+      background: #F3F4F6;
+      border: 1px solid #E5E7EB;
+      color: var(--color-navy);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 14px;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .top-bar-left,
+    .top-bar-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .page-count-label,
+    .series-name {
+      color: var(--color-gray-muted);
+      font-size: 12px;
+      letter-spacing: 0.4px;
+    }
+
+    .series-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--color-navy);
+      color: var(--color-white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 9px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .cover {
+      position: relative;
+    }
+
+    .corner-bracket {
+      position: absolute;
+      width: 38px;
+      height: 38px;
+      border-color: #D0D5DD;
+      border-style: solid;
+      border-width: 0;
+    }
+
+    .corner-bracket.tl { top: 104px; left: 72px; border-top-width: 1.2px; border-left-width: 1.2px; }
+    .corner-bracket.tr { top: 104px; right: 72px; border-top-width: 1.2px; border-right-width: 1.2px; }
+    .corner-bracket.bl { bottom: 130px; left: 72px; border-bottom-width: 1.2px; border-left-width: 1.2px; }
+    .corner-bracket.br { bottom: 130px; right: 72px; border-bottom-width: 1.2px; border-right-width: 1.2px; }
+
+    .cover-center {
+      margin-top: auto;
+      margin-bottom: 58px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .cover-label {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-transform: uppercase;
+      letter-spacing: 3.5px;
+      color: var(--color-gray-muted);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .cover-label::before,
+    .cover-label::after {
+      content: "";
+      width: 52px;
+      height: 1px;
+      background: #D0D5DD;
+    }
+
+    .cover-title-line-1 {
+      font-size: 40px;
+      font-weight: 700;
+      color: var(--color-gray-muted);
+      line-height: 1.05;
+    }
+
+    .cover-title-line-2 {
+      font-size: 50px;
+      font-weight: 900;
+      color: var(--color-navy);
+      line-height: 1.02;
+      margin-top: 4px;
+    }
+
+    .cover-subtitle {
+      font-size: 15px;
+      color: var(--color-gray-text);
+      max-width: 660px;
+      line-height: 1.6;
+      margin-top: 10px;
+    }
+
+    .company-pills {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 4px;
+    }
+
+    .page-title-block {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .title-line-1 {
+      font-size: 35px;
+      font-weight: 800;
+      color: var(--color-navy);
+      line-height: 1.05;
+    }
+
+    .title-line-2 {
+      font-size: 35px;
+      font-weight: 800;
+      color: var(--color-gray-muted);
+      line-height: 1.05;
+    }
+
+    .title-line-2 .accent {
+      color: var(--color-blue-accent);
+    }
+
+    .card-problem {
+      background: var(--color-card-bg);
+      border-radius: var(--card-radius);
+      border-left: 4px solid #F5A882;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .header-section {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--color-navy);
+    }
+
+    .header-section.problem {
+      color: var(--color-coral-red);
+    }
+
+    .problem-body {
+      color: var(--color-navy);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .problem-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .overview-split {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 16px;
+    }
+
+    .card-what-ai,
+    .box-scale-impact,
+    .card-author-intro {
+      border-radius: var(--card-radius);
+      padding: 22px;
+    }
+
+    .card-what-ai {
+      background: var(--color-card-bg);
+    }
+
+    .bullet-list {
+      margin: 12px 0 0 0;
+      padding-left: 18px;
+      color: var(--color-gray-text);
+      font-size: 14px;
+      line-height: 1.75;
+    }
+
+    .bullet-list li strong { color: var(--color-navy); }
+
+    .box-scale-impact {
+      background: var(--color-navy);
+      color: var(--color-white);
+    }
+
+    .header-dark-box {
+      color: var(--color-white);
+      font-size: 11px;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    .impact-row {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      margin-bottom: 14px;
+    }
+
+    .impact-value {
+      font-size: 29px;
+      font-weight: 800;
+      line-height: 1.05;
+    }
+
+    .impact-desc {
+      color: #DEE4F3;
+      font-size: 13px;
+      line-height: 1.4;
+    }
+
+    .overview-header,
+    .tradeoffs-header {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--color-navy);
+      margin-bottom: 10px;
+    }
+
+    .grid-systems-overview,
+    .grid-company-capabilities,
+    .grid-steps {
+      display: grid;
+      gap: 12px;
+    }
+
+    .grid-systems-overview { grid-template-columns: repeat(5, 1fr); }
+    .grid-company-capabilities { grid-template-columns: repeat(4, 1fr); }
+    .grid-steps { grid-template-columns: repeat(4, 1fr); }
+
+    .card-system,
+    .card-company,
+    .card-step {
+      background: var(--color-white);
+      border: 1px solid var(--color-card-border);
+      border-radius: 11px;
+      padding: 14px;
+    }
+
+    .card-system-title,
+    .card-company-title,
+    .step-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--color-navy);
+      margin-bottom: 6px;
+    }
+
+    .card-system-desc,
+    .card-company-desc,
+    .step-desc {
+      font-size: 12px;
+      color: var(--color-gray-text);
+      line-height: 1.5;
+    }
+
+    .number-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 7px;
+      background: var(--color-navy);
+      color: var(--color-white);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+
+    .section-block {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .outer-steps {
+      background: var(--color-card-bg);
+      border-radius: var(--card-radius);
+      padding: 16px;
+    }
+
+    .data-decision-split {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr;
+      gap: 14px;
+    }
+
+    .card-data-grid {
+      background: var(--color-card-bg);
+      border-radius: var(--card-radius);
+      padding: 22px;
+    }
+
+    .grid-data-required {
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: 30px;
+      row-gap: 20px;
+    }
+
+    .data-cell-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--color-navy);
+      margin-bottom: 6px;
+    }
+
+    .data-list {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13px;
+      color: var(--color-gray-text);
+      line-height: 1.6;
+    }
+
+    .box-decision-logic {
+      background: var(--color-navy);
+      border-radius: var(--card-radius);
+      padding: 22px;
+      color: var(--color-white);
+    }
+
+    .decision-text {
+      font-size: 14px;
+      line-height: 1.6;
+      color: #F7FAFF;
+    }
+
+    .metrics-tradeoffs-split {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 14px;
+    }
+
+    .card-metrics-table {
+      background: var(--color-card-bg);
+      border-radius: var(--card-radius);
+      overflow: hidden;
+      border: 1px solid var(--color-card-border);
+    }
+
+    .metrics-top {
+      background: var(--color-navy);
+      color: var(--color-white);
+      padding: 14px 18px;
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+
+    .metrics-top strong {
+      display: block;
+      font-size: 16px;
+      letter-spacing: 0;
+      text-transform: none;
+      margin-top: 4px;
+    }
+
+    .metrics-header,
+    .metrics-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      padding: 11px 18px;
+      border-bottom: 1px solid var(--color-card-border);
+      font-size: 13px;
+    }
+
+    .metrics-header {
+      font-weight: 700;
+      color: var(--color-navy);
+      background: #FBFCFE;
+    }
+
+    .metrics-row:last-child {
+      border-bottom: 0;
+    }
+
+    .metrics-type.core {
+      color: var(--color-navy);
+      font-weight: 700;
+    }
+
+    .metrics-type.guardrail {
+      color: var(--color-guardrail);
+      font-weight: 700;
+    }
+
+    .tradeoffs-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .card-tradeoff-primary {
+      background: var(--color-white);
+      border: 1px solid var(--color-card-border);
+      border-left: 3px solid #CBD5E1;
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .tradeoff-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--color-navy);
+      margin-bottom: 4px;
+    }
+
+    .tradeoff-desc {
+      font-size: 13px;
+      color: var(--color-gray-text);
+      line-height: 1.5;
+    }
+
+    .warnings-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 2px;
+    }
+
+    .card-tradeoff-warning {
+      background: var(--color-warning-bg);
+      border-radius: 10px;
+      padding: 12px;
+    }
+
+    .warning-title {
+      color: var(--color-coral-red);
+      font-weight: 700;
+      font-style: italic;
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+
+    .warning-desc {
+      color: var(--color-gray-text);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .card-callout {
+      margin-top: auto;
+      background: var(--color-callout-bg);
+      border-left: 4px solid var(--color-callout-border);
+      border-radius: var(--card-radius);
+      padding: 18px;
+      font-size: 14px;
+      color: var(--color-navy);
+      line-height: 1.55;
+    }
+
+    .card-author-intro {
+      background: var(--color-card-bg);
+      color: var(--color-navy);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    .card-author-profile {
+      background: var(--color-white);
+      border: 1px solid var(--color-card-border);
+      border-radius: var(--card-radius);
+      padding: 20px;
+      display: grid;
+      grid-template-columns: 0.95fr 1.35fr;
+      gap: 22px;
+      position: relative;
+    }
+
+    .card-author-profile::before {
+      content: "";
+      position: absolute;
+      left: 10px;
+      top: 14px;
+      width: 16px;
+      height: 16px;
+      border-top: 1px solid #D0D5DD;
+      border-left: 1px solid #D0D5DD;
+    }
+
+    .author-left {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 8px;
+    }
+
+    .avatar {
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      background: linear-gradient(180deg, #E5E7EB, #D1D5DB);
+      border: 2px solid #E5E7EB;
+    }
+
+    .author-name {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--color-navy);
+      margin-top: 4px;
+    }
+
+    .author-title {
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--color-gray-muted);
+      font-weight: 700;
+    }
+
+    .author-link {
+      color: var(--color-blue-accent);
+      font-size: 12px;
+      word-break: break-all;
+    }
+
+    .author-right {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .expertise-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .background-text {
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--color-gray-text);
+      margin-top: 8px;
+    }
+
+    @page {
+      size: A4;
+      margin: 0;
+    }
+
+    @media print {
+      body {
+        margin: 0;
+        padding: 0;
+        background: #fff;
+      }
+
+      .page {
+        margin: 0;
+        width: 210mm;
+        height: 297mm;
+        page-break-after: always;
+        break-after: page;
+      }
+    }
+  </style>
+</head>
+<body>
+  <section class="page cover">
+    <div class="page-content">
+      <div class="top-bar">
+        <div class="top-bar-left">
+          <span class="pill-section-label">System Design</span>
+          <span class="page-count-label">08 PAGES</span>
+        </div>
+        <div class="top-bar-right">
+          <span class="series-name">AI Systems in Production</span>
+          <span class="series-badge">Part<br>05/10</span>
+        </div>
+      </div>
+
+      <div class="cover-center">
+        <div class="cover-title-block">
+          <div class="cover-label">System Design</div>
+          <div class="cover-title-line-1">AI Systems That Power</div>
+          <div class="cover-title-line-2">Payments Platforms</div>
+          <div class="cover-subtitle">
+            Fraud detection, authorization optimization, routing, identity scoring,
+            and adaptive learning at scale.
+          </div>
+        </div>
+        <div class="company-pills">
+          <span class="pill-company-badge">Stripe</span>
+          <span class="pill-company-badge">Visa</span>
+          <span class="pill-company-badge">Razorpay</span>
+          <span class="pill-company-badge">PayPal</span>
+        </div>
+      </div>
+    </div>
+
+    <span class="corner-bracket tl"></span>
+    <span class="corner-bracket tr"></span>
+    <span class="corner-bracket bl"></span>
+    <span class="corner-bracket br"></span>
+
+    <div class="footer">
+      <span>• AI Payments Platforms | Ashish Gayakwar</span>
+      <span>Page 01 of 08</span>
+    </div>
+  </section>
+
+  <section class="page overview">
+    <div class="page-content">
+      <div class="page-title-block">
+        <span class="pill-section-label">Executive Overview</span>
+        <div>
+          <div class="title-line-1">The Intelligence Layer</div>
+          <div class="title-line-2">Behind Payments Platforms</div>
+        </div>
+      </div>
+
+      <div class="card-problem">
+        <div class="header-section problem">The Problem</div>
+        <div class="problem-body">
+          Platforms like <strong>Stripe</strong>, <strong>Visa</strong>, <strong>Razorpay</strong>, and <strong>PayPal</strong>
+          power the infrastructure behind digital transactions. Every payment must be evaluated in real time and
+          approved, declined, flagged, or rerouted while balancing fraud risk, conversion, and trust at scale.
+        </div>
+        <div class="problem-tags">
+          <span class="pill-problem-tag">Fraud losses</span>
+          <span class="pill-problem-tag">Failed payments</span>
+          <span class="pill-problem-tag">Revenue leakage</span>
+          <span class="pill-problem-tag">Trust erosion</span>
+        </div>
+      </div>
+
+      <div class="overview-split">
+        <div class="card-what-ai">
+          <div class="header-section">What AI Determines</div>
+          <ul class="bullet-list">
+            <li><strong>Fraud Detection:</strong> Whether a transaction is fraudulent or legitimate.</li>
+            <li><strong>Authorization:</strong> How to maximize successful payment approvals.</li>
+            <li><strong>Routing:</strong> Which processor path has the best approval probability.</li>
+            <li><strong>Identity &amp; Risk:</strong> How trustworthy a user or merchant is.</li>
+            <li><strong>Adaptive Learning:</strong> How models evolve as fraud tactics change.</li>
+          </ul>
+        </div>
+        <div class="box-scale-impact">
+          <div class="header-dark-box">Scale &amp; Impact</div>
+          <div class="impact-row">
+            <div class="impact-value">&lt; 50ms</div>
+            <div class="impact-desc">Risk evaluation per transaction</div>
+          </div>
+          <div class="impact-row">
+            <div class="impact-value">Billions</div>
+            <div class="impact-desc">Transactions processed daily</div>
+          </div>
+          <div class="impact-row">
+            <div class="impact-value">5 Systems</div>
+            <div class="impact-desc">Core AI pillars operating together</div>
+          </div>
+          <div class="impact-row" style="margin-bottom:0;">
+            <div class="impact-value">Real-Time</div>
+            <div class="impact-desc">Continuous model adaptation</div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="overview-header">5 AI Systems - End to End</div>
+        <div class="grid-systems-overview">
+          <div class="card-system"><span class="number-badge">1</span><div class="card-system-title">Fraud Detection</div><div class="card-system-desc">Scores each transaction for fraud risk in milliseconds.</div></div>
+          <div class="card-system"><span class="number-badge">2</span><div class="card-system-title">Authorization Optimization</div><div class="card-system-desc">Improves issuer approval rates via retries and smart formatting.</div></div>
+          <div class="card-system"><span class="number-badge">3</span><div class="card-system-title">Payment Routing</div><div class="card-system-desc">Routes through the processor path with highest success probability.</div></div>
+          <div class="card-system"><span class="number-badge">4</span><div class="card-system-title">Identity &amp; Trust</div><div class="card-system-desc">Builds user and merchant trust profiles from behavior and history.</div></div>
+          <div class="card-system"><span class="number-badge">5</span><div class="card-system-title">Adaptive Learning</div><div class="card-system-desc">Retrains and recalibrates risk policies as patterns shift.</div></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="overview-header">Platform Capabilities</div>
+        <div class="grid-company-capabilities">
+          <div class="card-company"><div class="card-company-title">Stripe</div><div class="card-company-desc">Network-wide signals from millions of businesses improve fraud and authorization models.</div></div>
+          <div class="card-company"><div class="card-company-title">Visa</div><div class="card-company-desc">Global issuer and network telemetry supports real-time risk controls and routing resilience.</div></div>
+          <div class="card-company"><div class="card-company-title">Razorpay</div><div class="card-company-desc">Regional payment intelligence optimizes merchant conversion and compliance in India-first flows.</div></div>
+          <div class="card-company"><div class="card-company-title">PayPal</div><div class="card-company-desc">Identity graph and buyer-seller history reduce fraud while sustaining customer trust.</div></div>
+        </div>
+      </div>
+
+      <div class="card-callout">
+        <strong>Stripe:</strong> Each payment triggers fraud scoring, authorization optimization, and intelligent routing within milliseconds to maximize approval rates while preventing financial loss.
+      </div>
+    </div>
+
+    <div class="footer">
+      <span>• AI Payments Platforms | Ashish Gayakwar</span>
+      <span>Page 02 of 08</span>
+    </div>
+  </section>
+
+  <section class="page system-detail">
+    <div class="page-content">
+      <div class="page-title-block">
+        <span class="pill-section-label">System 01</span>
+        <div>
+          <div class="title-line-1">Fraud Detection System</div>
+          <div class="title-line-2">Real-Time Transaction Risk Engine</div>
+        </div>
+      </div>
+
+      <div class="card-problem">
+        <div class="header-section problem">The Problem</div>
+        <div class="problem-body">Payment platforms process millions of transactions, many of which may be fraudulent. Blocking fraud prevents loss, but over-blocking legitimate transactions reduces revenue and harms user experience.</div>
+        <div class="problem-tags">
+          <span class="pill-problem-tag">Financial loss</span><span class="pill-problem-tag">Chargebacks</span><span class="pill-problem-tag">Trust degradation</span><span class="pill-problem-tag">False positives</span>
+        </div>
+      </div>
+
+      <div class="section-block">
+        <span class="pill-section-subheader">How It Works - End to End</span>
+        <div class="outer-steps">
+          <div class="grid-steps">
+            <div class="card-step"><span class="number-badge">1</span><div class="step-title">Signal Collection</div><div class="step-desc">Gather amount, device fingerprint, geo, and behavioral signals.</div></div>
+            <div class="card-step"><span class="number-badge">2</span><div class="step-title">Risk Scoring</div><div class="step-desc">Predict fraud probability using patterns learned from historical labels.</div></div>
+            <div class="card-step"><span class="number-badge">3</span><div class="step-title">Threshold Evaluation</div><div class="step-desc">Compare score to configurable thresholds per merchant segment.</div></div>
+            <div class="card-step"><span class="number-badge">4</span><div class="step-title">Action</div><div class="step-desc">Approve, decline, or step-up verification based on risk level.</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="data-decision-split">
+        <div class="section-block">
+          <span class="pill-section-subheader">Data Required</span>
+          <div class="card-data-grid">
+            <div class="grid-data-required">
+              <div><div class="data-cell-title">💳 Transaction</div><ul class="data-list"><li>Amount &amp; currency</li><li>Merchant category</li><li>Timestamp</li></ul></div>
+              <div><div class="data-cell-title">📊 Behavioral</div><ul class="data-list"><li>Frequency patterns</li><li>Spend trajectory</li><li>Account velocity</li></ul></div>
+              <div><div class="data-cell-title">📱 Device</div><ul class="data-list"><li>IP address</li><li>Device fingerprint</li><li>Geo location</li></ul></div>
+              <div><div class="data-cell-title">🚨 Historical Fraud</div><ul class="data-list"><li>Fraud labels</li><li>Chargeback records</li><li>Dispute outcomes</li></ul></div>
+            </div>
+          </div>
+        </div>
+        <div class="box-decision-logic">
+          <div class="header-dark-box">Decision Logic</div>
+          <div class="decision-text">Each transaction gets a <strong>fraud risk score</strong> representing fraud probability. Scores above threshold are blocked or challenged; low-risk transactions are approved for fast conversion.</div>
+        </div>
+      </div>
+
+      <div class="metrics-tradeoffs-split">
+        <div class="card-metrics-table">
+          <div class="metrics-top">📌 North Star:<strong>Fraud Loss Prevented</strong></div>
+          <div class="metrics-header"><span>Metric</span><span>Type</span></div>
+          <div class="metrics-row"><span>Fraud detection rate</span><span class="metrics-type core">Core</span></div>
+          <div class="metrics-row"><span>False positive rate</span><span class="metrics-type core">Core</span></div>
+          <div class="metrics-row"><span>Chargeback rate</span><span class="metrics-type core">Core</span></div>
+          <div class="metrics-row"><span>Approval rate</span><span class="metrics-type guardrail">Guardrail</span></div>
+          <div class="metrics-row"><span>User friction</span><span class="metrics-type guardrail">Guardrail</span></div>
+        </div>
+        <div class="tradeoffs-wrap">
+          <div class="tradeoffs-header">⚖ Key Tradeoffs</div>
+          <div class="card-tradeoff-primary"><div class="tradeoff-title">Strictness vs Approval</div><div class="tradeoff-desc">Stricter thresholds reduce fraud but may block legitimate users and hurt conversion.</div></div>
+          <div class="card-tradeoff-primary"><div class="tradeoff-title">Leniency vs Risk</div><div class="tradeoff-desc">Lenient thresholds improve approval rates but increase fraud exposure and downstream losses.</div></div>
+          <div class="warnings-row">
+            <div class="card-tradeoff-warning"><div class="warning-title">False Positives</div><div class="warning-desc">Legitimate users may be incorrectly blocked.</div></div>
+            <div class="card-tradeoff-warning"><div class="warning-title">Evolving Tactics</div><div class="warning-desc">Attackers adapt faster than static models.</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-callout"><strong>Stripe Radar:</strong> Evaluates transactions in real time and blocks high-risk payments using network-level signals and predicted fraud probability.</div>
+    </div>
+    <div class="footer"><span>• AI Payments Platforms | Ashish Gayakwar</span><span>Page 03 of 08</span></div>
+  </section>
+
+  <section class="page system-detail">
+    <div class="page-content">
+      <div class="page-title-block"><span class="pill-section-label">System 02</span><div><div class="title-line-1">Authorization Optimization System</div><div class="title-line-2">Approval Rate Maximization Engine</div></div></div>
+      <div class="card-problem"><div class="header-section problem">The Problem</div><div class="problem-body">Many legitimate payments are declined because of issuer variability, formatting mismatches, or transient failures. Lost approvals directly translate to lost revenue for merchants.</div><div class="problem-tags"><span class="pill-problem-tag">Decline recovery</span><span class="pill-problem-tag">Revenue loss</span><span class="pill-problem-tag">Issuer variance</span><span class="pill-problem-tag">Customer drop-off</span></div></div>
+      <div class="section-block"><span class="pill-section-subheader">How It Works - End to End</span><div class="outer-steps"><div class="grid-steps"><div class="card-step"><span class="number-badge">1</span><div class="step-title">Issuer Profiling</div><div class="step-desc">Learn bank-specific approval behavior by card type, MCC, and region.</div></div><div class="card-step"><span class="number-badge">2</span><div class="step-title">Message Optimization</div><div class="step-desc">Tune payment payload and metadata for issuer acceptance patterns.</div></div><div class="card-step"><span class="number-badge">3</span><div class="step-title">Retry Strategy</div><div class="step-desc">Apply smart retry windows and fallback rails for soft declines.</div></div><div class="card-step"><span class="number-badge">4</span><div class="step-title">Adaptive Policy</div><div class="step-desc">Update rules continuously based on approval and recovery outcomes.</div></div></div></div></div>
+      <div class="data-decision-split">
+        <div class="section-block"><span class="pill-section-subheader">Data Required</span><div class="card-data-grid"><div class="grid-data-required"><div><div class="data-cell-title">🏦 Issuer Signals</div><ul class="data-list"><li>Response codes</li><li>Issuer BIN behavior</li><li>Approval latency</li></ul></div><div><div class="data-cell-title">🧾 Transaction Context</div><ul class="data-list"><li>Amount band</li><li>MCC category</li><li>Recurring flag</li></ul></div><div><div class="data-cell-title">🔁 Retry History</div><ul class="data-list"><li>Attempt count</li><li>Retry interval</li><li>Outcome by sequence</li></ul></div><div><div class="data-cell-title">🌍 Geo &amp; Network</div><ul class="data-list"><li>Region/currency</li><li>Acquirer mapping</li><li>Rail availability</li></ul></div></div></div></div>
+        <div class="box-decision-logic"><div class="header-dark-box">Decision Logic</div><div class="decision-text">For each declined or high-risk authorization path, the engine selects the <strong>highest expected approval strategy</strong> by issuer profile, retry timing, and route availability.</div></div>
+      </div>
+      <div class="metrics-tradeoffs-split"><div class="card-metrics-table"><div class="metrics-top">📌 North Star:<strong>Net Authorization Uplift</strong></div><div class="metrics-header"><span>Metric</span><span>Type</span></div><div class="metrics-row"><span>Approval rate uplift</span><span class="metrics-type core">Core</span></div><div class="metrics-row"><span>Soft decline recovery</span><span class="metrics-type core">Core</span></div><div class="metrics-row"><span>Retry success rate</span><span class="metrics-type core">Core</span></div><div class="metrics-row"><span>Latency impact</span><span class="metrics-type guardrail">Guardrail</span></div><div class="metrics-row"><span>Issuer complaint rate</span><span class="metrics-type guardrail">Guardrail</span></div></div><div class="tradeoffs-wrap"><div class="tradeoffs-header">⚖ Key Tradeoffs</div><div class="card-tradeoff-primary"><div class="tradeoff-title">Retry Aggression vs UX</div><div class="tradeoff-desc">More retries recover revenue but can increase user wait time and duplicate-attempt risk.</div></div><div class="card-tradeoff-primary"><div class="tradeoff-title">Localization vs Simplicity</div><div class="tradeoff-desc">Issuer-specific logic boosts approvals but raises system complexity and maintenance overhead.</div></div><div class="warnings-row"><div class="card-tradeoff-warning"><div class="warning-title">Retry Loops</div><div class="warning-desc">Excess retries can create unnecessary network load.</div></div><div class="card-tradeoff-warning"><div class="warning-title">Policy Drift</div><div class="warning-desc">Old issuer profiles degrade without frequent refreshes.</div></div></div></div></div>
+      <div class="card-callout"><strong>Visa Acceptance Intelligence:</strong> Combines issuer behavior modeling and smart retry orchestration to recover declines and increase merchant revenue.</div>
+    </div>
+    <div class="footer"><span>• AI Payments Platforms | Ashish Gayakwar</span><span>Page 04 of 08</span></div>
+  </section>
+
+  <section class="page system-detail">
+    <div class="page-content">
+      <div class="page-title-block"><span class="pill-section-label">System 03</span><div><div class="title-line-1">Intelligent Payment Routing</div><div class="title-line-2">Dynamic Path Selection Engine</div></div></div>
+      <div class="card-problem"><div class="header-section problem">The Problem</div><div class="problem-body">Approval probability differs across processors, acquirers, and rails by geography, card type, and time. Static routing causes avoidable failures and unnecessary processing cost.</div><div class="problem-tags"><span class="pill-problem-tag">Routing failures</span><span class="pill-problem-tag">Cost leakage</span><span class="pill-problem-tag">Downtime exposure</span><span class="pill-problem-tag">Conversion volatility</span></div></div>
+      <div class="section-block"><span class="pill-section-subheader">How It Works - End to End</span><div class="outer-steps"><div class="grid-steps"><div class="card-step"><span class="number-badge">1</span><div class="step-title">Path Discovery</div><div class="step-desc">Map available gateways, acquirers, and payment rails per transaction context.</div></div><div class="card-step"><span class="number-badge">2</span><div class="step-title">Outcome Prediction</div><div class="step-desc">Estimate approval likelihood and cost for each feasible route.</div></div><div class="card-step"><span class="number-badge">3</span><div class="step-title">Constrained Selection</div><div class="step-desc">Choose route maximizing expected value under policy and compliance constraints.</div></div><div class="card-step"><span class="number-badge">4</span><div class="step-title">Fallback Execution</div><div class="step-desc">Reroute quickly on timeout, outage, or soft-decline responses.</div></div></div></div></div>
+      <div class="data-decision-split"><div class="section-block"><span class="pill-section-subheader">Data Required</span><div class="card-data-grid"><div class="grid-data-required"><div><div class="data-cell-title">🛣 Route Performance</div><ul class="data-list"><li>Approval by route</li><li>Route latency</li><li>Error rate</li></ul></div><div><div class="data-cell-title">💸 Cost Signals</div><ul class="data-list"><li>Fees per rail</li><li>FX impact</li><li>Interchange tiers</li></ul></div><div><div class="data-cell-title">🌐 Availability</div><ul class="data-list"><li>Gateway uptime</li><li>Regional outages</li><li>Capacity limits</li></ul></div><div><div class="data-cell-title">📋 Constraints</div><ul class="data-list"><li>Compliance rules</li><li>Merchant preferences</li><li>Contractual routing limits</li></ul></div></div></div></div><div class="box-decision-logic"><div class="header-dark-box">Decision Logic</div><div class="decision-text">The router computes expected value per path and selects the <strong>highest approval-adjusted yield</strong>, then executes fallback logic if runtime conditions degrade.</div></div></div>
+      <div class="metrics-tradeoffs-split"><div class="card-metrics-table"><div class="metrics-top">📌 North Star:<strong>Successful Routed Volume</strong></div><div class="metrics-header"><span>Metric</span><span>Type</span></div><div class="metrics-row"><span>Approval by route</span><span class="metrics-type core">Core</span></div><div class="metrics-row"><span>Reroute recovery rate</span><span class="metrics-type core">Core</span></div><div class="metrics-row"><span>Cost per success</span><span class="metrics-type core">Core</span></div><div class="metrics-row"><span>P95 latency</span><span class="metrics-type guardrail">Guardrail</span></div><div class="metrics-row"><span>Compliance exceptions</span><span class="metrics-type guardrail">Guardrail</span></div></div><div class="tradeoffs-wrap"><div class="tradeoffs-header">⚖ Key Tradeoffs</div><div class="card-tradeoff-primary"><div class="tradeoff-title">Approval vs Cost</div><div class="tradeoff-desc">Best approval routes may carry higher fees; cheapest routes may suppress conversion.</div></div><div class="card-tradeoff-primary"><div class="tradeoff-title">Speed vs Resilience</div><div class="tradeoff-desc">Aggressive fallback boosts resilience but can increase latency under uncertainty.</div></div><div class="warnings-row"><div class="card-tradeoff-warning"><div class="warning-title">Outage Cascades</div><div class="warning-desc">Slow failure detection can flood unhealthy routes.</div></div><div class="card-tradeoff-warning"><div class="warning-title">Constraint Violations</div><div class="warning-desc">Misconfigured policies can route against contractual limits.</div></div></div></div></div>
+      <div class="card-callout"><strong>Razorpay Route Optimization:</strong> Dynamically shifts transaction flow across gateways to preserve approvals, reduce failure impact, and control processing cost.</div>
+    </div>
+    <div class="footer"><span>• AI Payments Platforms | Ashish Gayakwar</span><span>Page 05 of 08</span></div>
+  </section>
+
+  <section class="page system-detail">
+    <div class="page-content">
+      <div class="page-title-block"><span class="pill-section-label">System 04</span><div><div class="title-line-1">Identity &amp; Trust Scoring</div><div class="title-line-2">Entity Reliability Assessment Engine</div></div></div>
+      <div class="card-problem"><div class="header-section problem">The Problem</div><div class="problem-body">Payments involve unknown users and merchants with asymmetric information. Weak identity confidence increases fraud and abuse; excessive friction harms good users and merchant growth.</div><div class="problem-tags"><span class="pill-problem-tag">Identity abuse</span><span class="pill-problem-tag">Onboarding friction</span><span class="pill-problem-tag">Account takeover</span><span class="pill-problem-tag">Trust gaps</span></div></div>
+      <div class="section-block"><span class="pill-section-subheader">How It Works - End to End</span><div class="outer-steps"><div class="grid-steps"><div class="card-step"><span class="number-badge">1</span><div class="step-title">Entity Linking</div><div class="step-desc">Connect accounts, devices, instruments, and behavioral identities into a graph.</div></div><div class="card-step"><span class="number-badge">2</span><div class="step-title">Risk Feature Build</div><div class="step-desc">Generate trust features from tenure, velocity, verification, and network proximity.</div></div><div class="card-step"><span class="number-badge">3</span><div class="step-title">Trust Scoring</div><div class="step-desc">Estimate likelihood that the entity behaves consistently and legitimately.</div></div><div class="card-step"><span class="number-badge">4</span><div class="step-title">Policy Action</div><div class="step-desc">Permit, limit, or challenge high-risk entities with progressive controls.</div></div></div></div></div>
+      <div class="data-decision-split"><div class="section-block"><span class="pill-section-subheader">Data Required</span><div class="card-data-grid"><div class="grid-data-required"><div><div class="data-cell-title">🧑 Identity Signals</div><ul class="data-list"><li>KYC verification</li><li>Account tenure</li><li>Profile consistency</li></ul></div><div><div class="data-cell-title">🕸 Graph Features</div><ul class="data-list"><li>Shared devices</li><li>Linked instruments</li><li>Peer risk proximity</li></ul></div><div><div class="data-cell-title">🔐 Security Events</div><ul class="data-list"><li>Login anomalies</li><li>Credential resets</li><li>MFA outcomes</li></ul></div><div><div class="data-cell-title">🛒 Commerce History</div><ul class="data-list"><li>Dispute behavior</li><li>Refund patterns</li><li>Transaction quality</li></ul></div></div></div></div><div class="box-decision-logic"><div class="header-dark-box">Decision Logic</div><div class="decision-text">The system blends identity, graph, and behavioral features into a <strong>trust confidence score</strong> that determines friction level, limits, and monitoring intensity.</div></div></div>
+      <div class="metrics-tradeoffs-split"><div class="card-metrics-table"><div class="metrics-top">📌 North Star:<strong>Trusted Volume Growth</strong></div><div class="metrics-header"><span>Metric</span><span>Type</span></div><div class="metrics-row"><span>Verified user success rate</span><span class="metrics-type core">Core</span></div><div class="metrics-row"><span>ATO detection lift</span><span class="metrics-type core">Core</span></div><div class="metrics-row"><span>Merchant trust score accuracy</span><span class="metrics-type core">Core</span></div><div class="metrics-row"><span>KYC completion time</span><span class="metrics-type guardrail">Guardrail</span></div><div class="metrics-row"><span>User drop-off</span><span class="metrics-type guardrail">Guardrail</span></div></div><div class="tradeoffs-wrap"><div class="tradeoffs-header">⚖ Key Tradeoffs</div><div class="card-tradeoff-primary"><div class="tradeoff-title">Confidence vs Friction</div><div class="tradeoff-desc">Stronger verification improves trust signals but can increase onboarding abandonment.</div></div><div class="card-tradeoff-primary"><div class="tradeoff-title">Coverage vs Precision</div><div class="tradeoff-desc">Broad linking increases detection reach but may introduce noisy associations.</div></div><div class="warnings-row"><div class="card-tradeoff-warning"><div class="warning-title">Cold Start</div><div class="warning-desc">New entities lack historical signals for stable scoring.</div></div><div class="card-tradeoff-warning"><div class="warning-title">Bias Risk</div><div class="warning-desc">Poor feature governance can create unfair trust outcomes.</div></div></div></div></div>
+      <div class="card-callout"><strong>PayPal Trust Layer:</strong> Uses account history, device intelligence, and network relationships to balance fraud prevention with low-friction checkout experiences.</div>
+    </div>
+    <div class="footer"><span>• AI Payments Platforms | Ashish Gayakwar</span><span>Page 06 of 08</span></div>
+  </section>
+
+  <section class="page system-detail">
+    <div class="page-content">
+      <div class="page-title-block"><span class="pill-section-label">System 05</span><div><div class="title-line-1">Adaptive Risk Learning</div><div class="title-line-2">Continuous Model &amp; Policy Evolution</div></div></div>
+      <div class="card-problem"><div class="header-section problem">The Problem</div><div class="problem-body">Fraud and issuer behaviors evolve quickly. Static models and policies decay, leading to rising false negatives, growing false positives, and declining authorization performance over time.</div><div class="problem-tags"><span class="pill-problem-tag">Model drift</span><span class="pill-problem-tag">Policy decay</span><span class="pill-problem-tag">Delayed response</span><span class="pill-problem-tag">Performance regression</span></div></div>
+      <div class="section-block"><span class="pill-section-subheader">How It Works - End to End</span><div class="outer-steps"><div class="grid-steps"><div class="card-step"><span class="number-badge">1</span><div class="step-title">Drift Detection</div><div class="step-desc">Monitor feature shifts, calibration drift, and metric deterioration in production.</div></div><div class="card-step"><span class="number-badge">2</span><div class="step-title">Feedback Ingestion</div><div class="step-desc">Ingest chargebacks, disputes, recoveries, and manual review outcomes.</div></div><div class="card-step"><span class="number-badge">3</span><div class="step-title">Retraining Loop</div><div class="step-desc">Retrain models and tune thresholds with staged validation gates.</div></div><div class="card-step"><span class="number-badge">4</span><div class="step-title">Safe Rollout</div><div class="step-desc">Canary deploy and monitor guardrails before full policy rollout.</div></div></div></div></div>
+      <div class="data-decision-split"><div class="section-block"><span class="pill-section-subheader">Data Required</span><div class="card-data-grid"><div class="grid-data-required"><div><div class="data-cell-title">📉 Model Telemetry</div><ul class="data-list"><li>Drift indicators</li><li>Calibration error</li><li>Segmented precision/recall</li></ul></div><div><div class="data-cell-title">🧪 Experimentation</div><ul class="data-list"><li>A/B outcomes</li><li>Canary metrics</li><li>Rollback signals</li></ul></div><div><div class="data-cell-title">🗂 Outcome Labels</div><ul class="data-list"><li>Chargebacks</li><li>Manual review verdicts</li><li>Recovery labels</li></ul></div><div><div class="data-cell-title">⏱ Policy Runtime</div><ul class="data-list"><li>Rule trigger rates</li><li>Latency footprint</li><li>Operational incidents</li></ul></div></div></div></div><div class="box-decision-logic"><div class="header-dark-box">Decision Logic</div><div class="decision-text">When drift and business impact cross thresholds, the platform triggers <strong>adaptive retraining and policy recalibration</strong>, then ships updates with guarded rollout gates.</div></div></div>
+      <div class="metrics-tradeoffs-split"><div class="card-metrics-table"><div class="metrics-top">📌 North Star:<strong>Sustained Risk Performance</strong></div><div class="metrics-header"><span>Metric</span><span>Type</span></div><div class="metrics-row"><span>Drift recovery time</span><span class="metrics-type core">Core</span></div><div class="metrics-row"><span>Post-release fraud delta</span><span class="metrics-type core">Core</span></div><div class="metrics-row"><span>Calibration stability</span><span class="metrics-type core">Core</span></div><div class="metrics-row"><span>Rollback frequency</span><span class="metrics-type guardrail">Guardrail</span></div><div class="metrics-row"><span>Ops incident rate</span><span class="metrics-type guardrail">Guardrail</span></div></div><div class="tradeoffs-wrap"><div class="tradeoffs-header">⚖ Key Tradeoffs</div><div class="card-tradeoff-primary"><div class="tradeoff-title">Adaptation Speed vs Stability</div><div class="tradeoff-desc">Faster updates react to threats quickly but can increase model volatility.</div></div><div class="card-tradeoff-primary"><div class="tradeoff-title">Automation vs Oversight</div><div class="tradeoff-desc">Fully automated updates scale better, but human review improves safety for edge cases.</div></div><div class="warnings-row"><div class="card-tradeoff-warning"><div class="warning-title">Feedback Lag</div><div class="warning-desc">Delayed labels reduce retraining effectiveness.</div></div><div class="card-tradeoff-warning"><div class="warning-title">Silent Drift</div><div class="warning-desc">Localized degradation can hide under aggregate metrics.</div></div></div></div></div>
+      <div class="card-callout"><strong>Network Learning Loop:</strong> Modern payment platforms continuously retrain fraud and optimization models so approval and risk performance remain robust as behavior shifts.</div>
+    </div>
+    <div class="footer"><span>• AI Payments Platforms | Ashish Gayakwar</span><span>Page 07 of 08</span></div>
+  </section>
+
+  <section class="page author">
+    <div class="page-content" style="gap:24px;">
+      <div class="page-title-block">
+        <span class="pill-section-label">Author</span>
+        <div>
+          <div class="title-line-1">About the Author</div>
+          <div class="title-line-2"><span class="accent">Ashish Gayakwar</span></div>
+        </div>
+      </div>
+
+      <div class="card-author-intro">
+        AI Product Leader working at the intersection of <strong>artificial intelligence</strong> and
+        <strong>real-world product execution</strong>, building and scaling AI-powered products from zero
+        to measurable impact.
+      </div>
+
+      <div class="card-author-profile">
+        <div class="author-left">
+          <div class="avatar"></div>
+          <div class="author-name">Ashish Gayakwar</div>
+          <div class="author-title">AI Product Leader</div>
+          <div class="author-link">in linkedin.com/in/ashishgayakwar</div>
+        </div>
+        <div class="author-right">
+          <div>
+            <div class="header-section">Core Expertise</div>
+            <div class="expertise-pills">
+              <span class="pill-expertise">AI/ML Product Strategy</span>
+              <span class="pill-expertise">LLM Systems</span>
+              <span class="pill-expertise">Human-in-the-Loop Design</span>
+              <span class="pill-expertise">Retrieval-Augmented Generation</span>
+              <span class="pill-expertise">Cross-Functional Leadership</span>
+              <span class="pill-expertise">0->1 Product Builds</span>
+              <span class="pill-expertise">Trust &amp; Safety AI</span>
+              <span class="pill-expertise">Evaluation Frameworks</span>
+            </div>
+          </div>
+          <div>
+            <div class="header-section">Background</div>
+            <div class="background-text">
+              I build and scale AI-powered products end-to-end, from identifying high-leverage opportunities through
+              production deployment and measurable business outcomes. I translate complex AI and LLM concepts into
+              clear product strategy that engineering and business teams can execute with confidence.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span>• AI Payments Platforms | Ashish Gayakwar</span>
+      <span>Page 08 of 08</span>
+    </div>
+  </section>
+</body>
+</html>
